@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Süper Arena | 4 Büyükler Stadyum, Karakter &amp; Forma Stüdyosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="in-locker team-bjk">
+  <!-- Dinamik Beşiktaş Stadyumu Arka Plan Katmanları -->
+  <div class="stadium-backdrop" aria-hidden="true">
+    <div id="stadium-bg-a" class="stadium-bg-layer active"></div>
+    <div id="stadium-bg-b" class="stadium-bg-layer"></div>
+    <div class="stadium-vignette"></div>
+    <div class="stadium-floodlights">
+      <div class="floodlight fl-left"></div>
+      <div class="floodlight fl-right"></div>
+    </div>
+    <div class="stadium-particles" id="stadium-particles"></div>
+  </div>
+
+  <!-- Üst Yayın Barı (Broadcast Header) -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-crest" id="brand-crest" aria-hidden="true"></div>
+      <div class="brand-text">
+        <div class="brand-title"><span id="brand-title-text">SÜPER ARENA</span> <span class="badge-live">CANLI</span></div>
+        <div class="brand-sub" id="brand-sub">Beşiktaş • Tüpraş Stadyumu</div>
+      </div>
+    </div>
+
+    <!-- 4 Büyükler Takım / Stadyum Seçici -->
+    <nav class="team-switcher" aria-label="Takım ve Stadyum Seçimi">
+      <span class="camera-label">Takım &amp; Stat:</span>
+      <div class="team-pills" id="team-pills">
+        <button type="button" class="team-pill" data-team="bjk">
+          <span class="team-dot" style="background: linear-gradient(135deg, #111318 50%, #ffffff 50%);"></span>
+          <span>Beşiktaş</span>
+        </button>
+        <button type="button" class="team-pill" data-team="fb">
+          <span class="team-dot" style="background: linear-gradient(135deg, #facc15 50%, #0b2559 50%);"></span>
+          <span>Fenerbahçe</span>
+        </button>
+        <button type="button" class="team-pill" data-team="gs">
+          <span class="team-dot" style="background: linear-gradient(135deg, #fdb912 50%, #a90432 50%);"></span>
+          <span>Galatasaray</span>
+        </button>
+        <button type="button" class="team-pill" data-team="ts">
+          <span class="team-dot" style="background: linear-gradient(135deg, #8b0e2e 50%, #38bdf8 50%);"></span>
+          <span>Trabzonspor</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Sağ Hızlı Aksiyonlar -->
+    <div class="topbar-actions">
+      <button type="button" id="btn-sound" class="icon-btn" title="Ses Efektlerini Aç/Kapat" aria-pressed="true">
+        <span class="sound-icon" id="sound-icon">🔊</span>
+        <span class="btn-label" id="sound-label">Ses: Açık</span>
+      </button>
+      <button type="button" id="btn-random" class="icon-btn" title="Rastgele Oyuncu Oluştur">
+        <span>🎲</span>
+        <span class="btn-label">Rastgele</span>
+      </button>
+      <button type="button" id="btn-play-match" class="cta-play-btn">
+        <span>⚽</span>
+        <span id="btn-play-match-text">Sahaya Geç</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Ana Soyunma Odası Alanı (Gerçek Kulüp Soyunma Odası) -->
+  <main class="studio-layout locker-room" id="studio-screen">
+    <!-- SOL SÜTUN: GERÇEK SOYUNMA ODASI SAHNESİ + EKİPMAN ÖZELLEŞTİRME PANELİ -->
+    <div class="locker-left-col">
+    <section class="preview-stage locker-stage" aria-label="Soyunma Odası Canlı Oyuncu Önizlemesi">
+      <!-- Dinamik CSS/SVG Kulüp Soyunma Odası Arka Planı (Dolaplar, LED Işıklar, Bank, Yedek Forma, Krampon, Matara) -->
+      <div class="locker-room-scene" id="locker-room-scene" aria-hidden="true"></div>
+
+      <div class="locker-banner" id="locker-banner">
+        <span class="locker-badge">🚪 SOYUNMA ODASI</span>
+        <span class="locker-team-name" id="locker-team-name">BEŞİKTAŞ JK • KULÜP DOLABI</span>
+      </div>
+      <div class="stage-header">
+        <div class="view-tabs" role="tablist" aria-label="Önizleme Modu">
+          <button type="button" class="view-tab active" role="tab" aria-selected="true" data-view="front">Ön Görünüm</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="back">Forma Sırtı</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="card">Oyuncu Kartı</button>
+        </div>
+
+        <div class="stage-meta">
+          <span class="meta-pill" id="preview-ovr-pill">92 OVR</span>
+          <span class="meta-pill accent" id="preview-pos-pill">ST</span>
+        </div>
+      </div>
+
+      <!-- Canlı Sahne Konteyneri -->
+      <div class="stage-viewport" id="stage-viewport">
+        <!-- Oyuncu Gövdesi (Ön / Arka) -->
+        <div class="player-showcase" id="player-showcase">
+          <div class="pitch-spotlight"></div>
+          <div class="player-shadow"></div>
+          <div class="player-svg-wrap" id="player-svg-wrap">
+            <!-- JS ile canlı SVG karakter & forma buraya çizilir -->
+          </div>
+          <!-- Ön görünümdeyken sırt baskısını anlık gösteren mini kart -->
+          <button type="button" class="mini-back-preview" id="mini-back-preview" title="Forma sırtına çevir">
+            <div class="mini-back-title">SIRT BASKISI</div>
+            <div class="mini-back-svg" id="mini-back-svg"></div>
+            <div class="mini-back-hint">Çevir ↻</div>
+          </button>
+        </div>
+
+        <!-- Holografik Oyuncu Kartı Görünümü -->
+        <div class="card-showcase hidden" id="card-showcase">
+          <div class="fut-card" id="fut-card">
+            <div class="fut-card-shine"></div>
+            <div class="fut-card-top">
+              <div class="fut-rating-col">
+                <div class="fut-ovr" id="card-ovr">92</div>
+                <div class="fut-pos" id="card-pos">ST</div>
+                <div class="fut-flag" title="Türkiye">🇹🇷</div>
+                <div class="fut-club-mini" id="card-club-mini">BJK</div>
+              </div>
+              <div class="fut-portrait" id="card-portrait"></div>
+            </div>
+            <div class="fut-name-bar">
+              <span class="fut-num-badge" id="card-num">#10</span>
+              <span class="fut-player-name" id="card-name">KARTAL</span>
+            </div>
+            <div class="fut-stats-grid" id="card-stats-grid">
+              <!-- JS doldurur -->
+            </div>
+            <div class="fut-kit-tag" id="card-kit-tag">Klasik Beyaz • Tüpraş Stadyumu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Yayın İsimlik & Aksiyon Barı -->
+      <div class="stage-footer">
+        <div class="broadcast-plate">
+          <div class="plate-number" id="plate-number">10</div>
+          <div class="plate-info">
+            <div class="plate-name-row">
+              <span class="plate-name" id="plate-name">KARTAL</span>
+              <span class="captain-chip hidden" id="plate-captain" title="Takım Kaptanı">C</span>
+            </div>
+            <div class="plate-sub" id="plate-sub">Kartal Forvet • Klasik Beyaz Forma</div>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" class="stage-btn" id="btn-flip" title="Ön / Arka Görünümü Çevir">
+            <span>↻</span> Çevir
+          </button>
+          <button type="button" class="stage-btn" id="btn-download" title="Oyuncu Kartını PNG İndir">
+            <span>⬇</span> Kartı İndir
+          </button>
+        </div>
+      </div>
+    </section>
+
+      <!-- EKİPMAN ÖZELLEŞTİRME (SOYUNMA ODASI SOL ALAN — 3 SEKME & 14 RENK PALETİ) -->
+      <div class="panel-card locker-gear-card">
+        <div class="panel-card-head">
+          <h2><span class="step-num">👟</span> Ekipman Özelleştirme</h2>
+          <span class="selected-label" id="selected-gear-label">Siyah</span>
+        </div>
+
+        <!-- 3 Ekipman Sekmesi -->
+        <div class="gear-tabs" id="gear-tabs" role="tablist" aria-label="Ekipman Kategorisi">
+          <button type="button" class="gear-tab active" role="tab" aria-selected="true" data-gear-tab="boot">👟 Krampon</button>
+          <button type="button" class="gear-tab" role="tab" aria-selected="false" data-gear-tab="band">🎗️ Bileklik / Bant</button>
+          <button type="button" class="gear-tab" role="tab" aria-selected="false" data-gear-tab="glove">🧤 Eldiven</button>
+        </div>
+
+        <!-- Bileklik / Kafa Bandı Tipi (Yalnızca Bant Sekmesinde Görünür) -->
+        <div class="gear-band-type-row hidden" id="gear-band-type-row">
+          <div class="gear-pills" id="gear-band-type-pills" role="radiogroup" aria-label="Bileklik veya Kafa Bandı">
+            <button type="button" class="gear-pill" data-band="none">Bant Yok</button>
+            <button type="button" class="gear-pill active" data-band="wrist">Bileklik</button>
+            <button type="button" class="gear-pill" data-band="headband">Kafa Bandı</button>
+            <button type="button" class="gear-pill" data-band="both">İkisi de</button>
+          </div>
+        </div>
+
+        <!-- 14 Renkli Geniş Renk Paleti -->
+        <div class="gear-palette-head">
+          <span class="gear-palette-title" id="gear-palette-title">Krampon Rengi Seç (14 Renk)</span>
+          <span class="gear-active-color-chip" id="gear-active-color-chip">
+            <i class="gear-chip-dot" id="gear-chip-dot"></i>
+            <span id="gear-chip-name">Kırmızı</span>
+          </span>
+        </div>
+        <div class="gear-palette-grid" id="gear-palette-grid" role="radiogroup" aria-label="14 Renkli Ekipman Paleti">
+          <!-- JS ile 14 renk kutucuğu doldurulur -->
+        </div>
+      </div>
+    </div>
+
+    <!-- SAĞ: ÖZELLEŞTİRME PANELİ -->
+    <aside class="customizer-panel" aria-label="Oyuncu ve Forma Özelleştirme">
+      <!-- 1. İSİM VE NUMARA -->
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <h2><span class="step-num">1</span> İsim &amp; Forma Numarası</h2>
+          <span class="live-dot">Anlık Güncellenir</span>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group grow">
+            <label for="input-name">Oyuncu İsmi (Forma Arkası)</label>
+            <input
+              type="text"
+              id="input-name"
+              maxlength="14"
+              value="KARTAL"
+              placeholder="Örn: SEMİH, RAFA, KARTAL"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-group num-field">
+            <label for="input-number">Numara</label>
+            <input
+              type="number"
+              id="input-number"
+              min="1"
+              max="99"
+              value="10"
+            />
+          </div>
+        </div>
+
+        <!-- Hızlı Numara Seçenekleri -->
+        <div class="quick-chips-row">
+          <span class="chips-label">Popüler:</span>
+          <div class="quick-numbers" id="quick-numbers">
+            <button type="button" class="num-chip active" data-num="10">10</button>
+            <button type="button" class="num-chip" data-num="7">7</button>
+            <button type="button" class="num-chip" data-num="9">9</button>
+            <button type="button" class="num-chip" data-num="19">19</button>
+            <button type="button" class="num-chip" data-num="3">3</button>
+            <button type="button" class="num-chip" data-num="27">27</button>
+            <button type="button" class="num-chip" data-num="99">99</button>
+          </div>
+        </div>
+
+        <!-- Pozisyon ve Kaptanlık -->
+        <div class="extras-row">
+          <div class="pos-selector" id="pos-selector" role="group" aria-label="Pozisyon Seçimi">
+            <button type="button" class="pos-chip active" data-pos="ST">ST</button>
+            <button type="button" class="pos-chip" data-pos="CAM">CAM</button>
+            <button type="button" class="pos-chip" data-pos="LW">LW</button>
+            <button type="button" class="pos-chip" data-pos="RW">RW</button>
+            <button type="button" class="pos-chip" data-pos="CM">CM</button>
+            <button type="button" class="pos-chip" data-pos="CB">CB</button>
+            <button type="button" class="pos-chip" data-pos="GK">GK</button>
+          </div>
+
+          <label class="captain-toggle">
+            <input type="checkbox" id="toggle-captain" />
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Kaptan (C)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. KARAKTER SEÇİMİ -->
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <h2><span class="step-num">2</span> Karakter Seç</h2>
+          <span class="selected-label" id="selected-char-label">Kartal Forvet</span>
+        </div>
+        <div class="character-grid" id="character-grid" role="radiogroup" aria-label="Karakter Seçimi">
+          <!-- JS ile 7 karakter kartı doldurulur (Kaleci dahil) -->
+        </div>
+      </div>
+
+      <!-- 3. FORMA SEÇİMİ -->
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <h2><span class="step-num">3</span> Forma Seç</h2>
+          <span class="selected-label" id="selected-kit-label">Klasik Beyaz</span>
+        </div>
+        <div class="kit-grid" id="kit-grid" role="radiogroup" aria-label="Forma Seçimi">
+          <!-- JS ile 6 forma kartı doldurulur -->
+        </div>
+      </div>
+
+      <!-- 4. DİJİTAL TAKTİK TABLETİ (ÖZELLİK GELİŞTİRME) -->
+      <div class="panel-card locker-upgrade-card tactical-tablet-card">
+        <div class="tablet-bezel-bar" aria-hidden="true">
+          <span class="tablet-dots"><i></i><i></i><i></i></span>
+          <span class="tablet-os-label">📋 TAKTİK TABLETİ • ANTRENMAN SİSTEMİ</span>
+          <span class="tablet-cam"></span>
+        </div>
+        <div class="panel-card-head">
+          <h2><span class="step-num">4</span> Özellik Geliştir</h2>
+          <div class="upgrade-head-right">
+            <span class="upgrade-points-pill" id="upgrade-points-pill">Kalan Puan: <strong>6</strong></span>
+            <button type="button" class="upgrade-reset-btn" id="btn-upgrade-reset" title="Puanları sıfırla">↺ Sıfırla</button>
+          </div>
+        </div>
+        <div class="upgrade-list" id="upgrade-list">
+          <div class="upgrade-row" data-stat="power">
+            <div class="upgrade-info">
+              <span class="upgrade-name">⚡ Şut Gücü</span>
+              <span class="upgrade-val" id="upg-val-power">+0</span>
+            </div>
+            <div class="upgrade-bar-wrap">
+              <div class="upgrade-bar"><div class="upgrade-bar-fill" id="upg-bar-power"></div></div>
+              <div class="upgrade-btns">
+                <button type="button" class="upg-btn" data-stat="power" data-delta="-1" aria-label="Şut Gücü azalt">−</button>
+                <button type="button" class="upg-btn plus" data-stat="power" data-delta="1" aria-label="Şut Gücü artır">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="upgrade-row" data-stat="curve">
+            <div class="upgrade-info">
+              <span class="upgrade-name">🌀 Falso &amp; İsabet</span>
+              <span class="upgrade-val" id="upg-val-curve">+0</span>
+            </div>
+            <div class="upgrade-bar-wrap">
+              <div class="upgrade-bar"><div class="upgrade-bar-fill" id="upg-bar-curve"></div></div>
+              <div class="upgrade-btns">
+                <button type="button" class="upg-btn" data-stat="curve" data-delta="-1" aria-label="Falso azalt">−</button>
+                <button type="button" class="upg-btn plus" data-stat="curve" data-delta="1" aria-label="Falso artır">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="upgrade-row" data-stat="reflex">
+            <div class="upgrade-info">
+              <span class="upgrade-name">🧤 Kurtarış / Refleks</span>
+              <span class="upgrade-val" id="upg-val-reflex">+0</span>
+            </div>
+            <div class="upgrade-bar-wrap">
+              <div class="upgrade-bar"><div class="upgrade-bar-fill" id="upg-bar-reflex"></div></div>
+              <div class="upgrade-btns">
+                <button type="button" class="upg-btn" data-stat="reflex" data-delta="-1" aria-label="Refleks azalt">−</button>
+                <button type="button" class="upg-btn plus" data-stat="reflex" data-delta="1" aria-label="Refleks artır">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAĞ ALT BÜYÜK ANA AKSİYON: MAÇA ÇIK (DEVAM ET) -->
+      <button type="button" class="locker-go-match-btn" id="btn-panel-continue">
+        <span class="lgm-main">⚽ MAÇA ÇIK (DEVAM ET) ➔</span>
+        <span class="lgm-sub">Stadyum, Mod &amp; Hava Durumu Seçimi</span>
+      </button>
+    </aside>
+  </main>
+
+  <!-- 2. ADIM: MAÇ HAZIRLIK EKRANI (MOD, ZORLUK & HAVA DURUMU SEÇİMİ) -->
+  <section class="match-setup-screen hidden" id="match-setup-screen" aria-label="Maç Hazırlık ve Mod Seçimi">
+    <div class="setup-shell">
+      <div class="setup-header">
+        <div>
+          <div class="setup-eyebrow" id="setup-team-eyebrow">BEŞİKTAŞ JK • TÜPRAŞ STADYUMU</div>
+          <h1 class="setup-title">Maç Hazırlığı: Mod, Zorluk &amp; Hava Durumu</h1>
+        </div>
+        <button type="button" class="setup-back-btn" id="btn-setup-back-locker">🚪 Soyunma Odası</button>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Sol: Seçilen Oyuncu Özeti -->
+        <div class="setup-player-card">
+          <div class="setup-player-portrait" id="setup-player-portrait"></div>
+          <div class="setup-player-numname" id="setup-player-numname">#10 KARTAL</div>
+          <div class="setup-player-kit" id="setup-player-kit">Golcü Forvet • Klasik Beyaz</div>
+          <div class="setup-player-club" id="setup-player-club">Beşiktaş • Tüpraş Stadyumu</div>
+          <div class="setup-upgrades-summary" id="setup-upgrades-summary">
+            <span>⚡ Güç +0</span>
+            <span>🌀 Falso +0</span>
+            <span>🧤 Refleks +0</span>
+          </div>
+        </div>
+
+        <!-- Sağ: Mod, Zorluk & Hava Durumu Seçimi -->
+        <div class="setup-options-col">
+          <div class="setup-block">
+            <h2><span class="step-num">1</span> Oyun Modu Seç</h2>
+            <div class="setup-mode-grid" id="setup-mode-grid" role="radiogroup" aria-label="Oyun Modu">
+              <button type="button" class="setup-mode-card active" data-mode="freekick" aria-checked="true">
+                <span class="smc-icon">🎯</span>
+                <span class="smc-name">Frikik Modu</span>
+                <span class="smc-desc">20m–30m barajlı &amp; falsolu frikikler</span>
+              </button>
+              <button type="button" class="setup-mode-card" data-mode="penalty" aria-checked="false">
+                <span class="smc-icon">🥅</span>
+                <span class="smc-name">Penaltı Modu</span>
+                <span class="smc-desc">11m güç barı &amp; köşe düellosu</span>
+              </button>
+              <button type="button" class="setup-mode-card" data-mode="keeper" aria-checked="false">
+                <span class="smc-icon">🧤</span>
+                <span class="smc-name">Kaleci Modu</span>
+                <span class="smc-desc">Kaleye geç, şutları refleksle kurtar</span>
+              </button>
+              <button type="button" class="setup-mode-card" data-mode="target" aria-checked="false">
+                <span class="smc-icon">🏹</span>
+                <span class="smc-name">Hedef Modu</span>
+                <span class="smc-desc">7 şutluk 90 &amp; alt köşe hedef avı</span>
+              </button>
+              <button type="button" class="setup-mode-card" data-mode="timed" aria-checked="false">
+                <span class="smc-icon">⏱️</span>
+                <span class="smc-name">Süreli Mod</span>
+                <span class="smc-desc">45s / 60s Frikik, Penaltı, Hedef veya Kaleci</span>
+              </button>
+              <button type="button" class="setup-mode-card" data-mode="versus" aria-checked="false">
+                <span class="smc-icon">⚔️</span>
+                <span class="smc-name">2 Kişilik Kapışma</span>
+                <span class="smc-desc">Sırayla 5'er şutluk Pass &amp; Play derbisi</span>
+              </button>
+              <button type="button" class="setup-mode-card onevone-mode-card" data-mode="onevone" aria-checked="false">
+                <span class="smc-icon">⚡</span>
+                <span class="smc-name">1v1 Karşı Karşıya</span>
+                <span class="smc-desc">W-A-S-D ile kaleye koş, doğru anda bitir</span>
+              </button>
+              <button type="button" class="setup-mode-card career-mode-card" data-mode="career" aria-checked="false">
+                <span class="smc-icon">🏆</span>
+                <span class="smc-body">
+                  <span class="smc-name">Kariyer Modu</span>
+                  <span class="smc-desc">6 aşamalı yolculuk: 1v1 Karşı Karşıya, W-A-S-D 3D hareket &amp; gelişim puanı</span>
+                </span>
+              </button>
+            </div>
+            <!-- Süreli Mod Süre & Alt Mod Seçimi (Yalnızca Süreli Mod Seçiliyken Görünür) -->
+            <div class="setup-timer-row hidden" id="setup-timer-row">
+              <div class="setup-timer-group">
+                <span class="setup-timer-label">⏱️ Maç Süresi:</span>
+                <div class="setup-pills" id="setup-timer-pills" role="radiogroup" aria-label="Süreli Mod Süresi">
+                  <button type="button" class="setup-pill active" data-duration="45">45 Saniye</button>
+                  <button type="button" class="setup-pill" data-duration="60">60 Saniye</button>
+                </div>
+              </div>
+              <div class="setup-timer-group">
+                <span class="setup-timer-label">🎮 Alt Mod:</span>
+                <div class="setup-pills" id="setup-submode-pills" role="radiogroup" aria-label="Süreli Mod Alt Modu">
+                  <button type="button" class="setup-pill active" data-submode="freekick">🎯 Frikik</button>
+                  <button type="button" class="setup-pill" data-submode="penalty">🥅 Penaltı</button>
+                  <button type="button" class="setup-pill" data-submode="target">🏹 Hedef</button>
+                  <button type="button" class="setup-pill" data-submode="keeper">🧤 Kaleci</button>
+                </div>
+              </div>
+            </div>
+            <!-- 2 Kişilik Kapışma Alt Mod & 2. Oyuncu Takım Seçimi -->
+            <div class="setup-timer-row hidden" id="setup-versus-row">
+              <div class="setup-timer-group">
+                <span class="setup-timer-label">⚔️ Kapışma Modu:</span>
+                <div class="setup-pills" id="setup-versus-submode-pills" role="radiogroup" aria-label="2 Kişilik Alt Modu">
+                  <button type="button" class="setup-pill active" data-vs-submode="freekick">🎯 Frikik</button>
+                  <button type="button" class="setup-pill" data-vs-submode="penalty">🥅 Penaltı</button>
+                </div>
+              </div>
+              <div class="setup-timer-group">
+                <span class="setup-timer-label">🆚 2. Oyuncu Takımı:</span>
+                <div class="setup-pills" id="setup-p2-team-pills" role="radiogroup" aria-label="2. Oyuncu Takımı">
+                  <button type="button" class="setup-pill" data-p2-team="bjk">🦅 BJK</button>
+                  <button type="button" class="setup-pill" data-p2-team="fb">🐤 FB</button>
+                  <button type="button" class="setup-pill active" data-p2-team="gs">🦁 GS</button>
+                  <button type="button" class="setup-pill" data-p2-team="ts">⚓ TS</button>
+                </div>
+              </div>
+              <div class="setup-timer-group">
+                <label class="setup-timer-label" for="setup-p2-name">✍️ 2. Oyuncu Adı:</label>
+                <input
+                  type="text"
+                  class="setup-p2-name-input"
+                  id="setup-p2-name"
+                  maxlength="14"
+                  placeholder="2. Oyuncu"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <!-- Kariyer Modu Aşama Özeti, Devam Et & Yeni Kariyer Paneli -->
+            <div class="setup-timer-row setup-career-row hidden" id="setup-career-row">
+              <div class="career-setup-head">
+                <div>
+                  <div class="career-setup-stage" id="setup-career-stage">🏆 Aşama 1/6: Kaleciyle Karşı Karşıya (1v1)</div>
+                  <div class="career-setup-desc" id="setup-career-desc">Görev: 6 atışta en az 2 gol (Baraj: 2/6) • Kademeli Ödül: +1 / +2 / +3 Gelişim Puanı</div>
+                </div>
+                <div class="career-setup-actions">
+                  <button type="button" class="setup-pill active" id="btn-career-continue">▶ Kariyere Devam Et</button>
+                  <button type="button" class="setup-pill career-reset-pill" id="btn-career-reset">↺ Yeni Kariyer</button>
+                </div>
+              </div>
+              <div class="career-stage-chips" id="setup-career-chips"></div>
+              <div class="career-setup-stats" id="setup-career-stats"></div>
+            </div>
+          </div>
+
+          <div class="setup-row-2col">
+            <div class="setup-block">
+              <h2><span class="step-num">2</span> Zorluk</h2>
+              <div class="setup-pills" id="setup-diff-pills" role="radiogroup" aria-label="Zorluk">
+                <button type="button" class="setup-pill" data-diff="easy">Kolay</button>
+                <button type="button" class="setup-pill active" data-diff="medium">Orta</button>
+                <button type="button" class="setup-pill" data-diff="hard">Zor</button>
+              </div>
+            </div>
+
+            <div class="setup-block">
+              <h2><span class="step-num">3</span> Hava Durumu</h2>
+              <div class="setup-pills" id="setup-weather-pills" role="radiogroup" aria-label="Hava Durumu">
+                <button type="button" class="setup-pill" data-weather="sunny">☀️ Güneşli</button>
+                <button type="button" class="setup-pill active" data-weather="night">🌙 Akşam Işıkları</button>
+                <button type="button" class="setup-pill" data-weather="rain">🌧️ Yağmurlu</button>
+                <button type="button" class="setup-pill" data-weather="snow">❄️ Karlı</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-footer-actions">
+            <button type="button" class="stage-btn" id="btn-setup-back-footer">⬅️ Soyunma Odası</button>
+            <button type="button" class="setup-start-btn" id="btn-setup-start-match">⚽ Maça Başla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEK SAHA GÖRÜNÜMÜ: FRİKİK & PENALTI ANA SAHNE -->
+  <section class="pitch-screen hidden" id="match-modal" aria-label="Canlı Futbol Sahası">
+    <div class="pitch-stage-shell fk-container">
+      <div class="match-topbar">
+        <div class="match-scoreboard">
+          <span class="sb-club" id="sb-club">BJK</span>
+          <span class="sb-player" id="match-player-label">#10 KARTAL</span>
+          <span class="sb-divider">|</span>
+          <span class="sb-score"><span id="match-score-label">SKOR</span>: <strong id="match-goals">0</strong><span id="match-score-total" class="hidden"> / TOPLAM: <strong id="match-score-max">5</strong></span></span>
+          <span class="sb-shot-count"><span id="match-shot-label">FRİKİK</span>: <strong id="match-shot-num">1</strong><span id="match-total-wrap"> / <span id="match-total">5</span></span></span>
+          <span class="sb-best">REKOR: <strong id="match-best">0</strong></span>
+        </div>
+
+        <!-- Saha İçi Mod Geçiş Butonları -->
+        <div class="arena-mode-switcher" id="arena-mode-switcher" role="tablist" aria-label="Saha Oyun Modu">
+          <button type="button" class="mode-switch-btn active" role="tab" aria-selected="true" data-mode="freekick">
+            <span>🎯</span> Frikik Modu
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="penalty">
+            <span>🥅</span> Penaltı Modu
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="keeper">
+            <span>🧤</span> Kaleci Modu
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="target">
+            <span>🏹</span> Hedef Modu
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="timed">
+            <span>⏱️</span> Süreli Mod
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="versus">
+            <span>⚔️</span> 2 Kişilik
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="onevone">
+            <span>⚡</span> 1v1
+          </button>
+          <button type="button" class="mode-switch-btn" role="tab" aria-selected="false" data-mode="career">
+            <span>🏆</span> Kariyer
+          </button>
+        </div>
+
+        <div class="match-topbar-right">
+          <div class="match-dots" id="match-dots" aria-label="Atış serisi"></div>
+          <button type="button" class="match-sound-btn" id="btn-match-sound" aria-pressed="true" title="Saha Ses Efektlerini Aç/Kapat">
+            <span id="match-sound-icon">🔊</span>
+            <span id="match-sound-text">Ses: Açık</span>
+          </button>
+          <button type="button" class="close-match-btn" id="btn-close-match">🚪 Soyunma Odası</button>
+        </div>
+      </div>
+
+      <!-- Hava Durumu, Zorluk & Stadyum Kamera Açısı Seçim Şeridi (Yalnızca Maç Ekranında) -->
+      <div class="match-env-bar" aria-label="Stadyum Açısı, Hava Durumu ve Zorluk Seçimi">
+        <div class="env-group">
+          <span class="env-label">Açı:</span>
+          <div class="camera-pills" id="camera-pills"></div>
+        </div>
+
+        <div class="env-group">
+          <span class="env-label">Hava:</span>
+          <div class="env-pills" id="weather-pills" role="radiogroup" aria-label="Hava Durumu">
+            <button type="button" class="env-pill" data-weather="sunny" aria-checked="false">☀️ Güneşli</button>
+            <button type="button" class="env-pill active" data-weather="night" aria-checked="true">🌙 Akşam Işıkları</button>
+            <button type="button" class="env-pill" data-weather="rain" aria-checked="false">🌧️ Yağmurlu</button>
+            <button type="button" class="env-pill" data-weather="snow" aria-checked="false">❄️ Karlı</button>
+          </div>
+        </div>
+
+        <div class="env-group wind-env-group" id="wind-indicator" aria-live="polite" title="Rüzgar yönü ve şiddeti topun havada hafifçe sapmasını etkiler">
+          <span class="env-label">Rüzgar:</span>
+          <span class="wind-pill wind-calm" id="wind-pill">
+            <span class="wind-arrow" id="wind-arrow" aria-hidden="true">➔</span>
+            <span class="wind-text" id="wind-text">Sağ 6 km/s</span>
+          </span>
+        </div>
+
+        <div class="env-group">
+          <span class="env-label">Zorluk:</span>
+          <div class="env-pills" id="difficulty-pills" role="radiogroup" aria-label="Zorluk Seviyesi">
+            <button type="button" class="env-pill" data-diff="easy" aria-checked="false">Kolay</button>
+            <button type="button" class="env-pill active" data-diff="medium" aria-checked="true">Orta</button>
+            <button type="button" class="env-pill" data-diff="hard" aria-checked="false">Zor</button>
+          </div>
+        </div>
+
+        <div class="env-group hidden" id="timed-duration-group">
+          <span class="env-label">Süre:</span>
+          <div class="env-pills" id="timed-duration-pills" role="radiogroup" aria-label="Süreli Mod Süresi">
+            <button type="button" class="env-pill active" data-duration="45">⏱️ 45s</button>
+            <button type="button" class="env-pill" data-duration="60">⏱️ 60s</button>
+          </div>
+        </div>
+
+        <div class="env-group hidden" id="timed-submode-group">
+          <span class="env-label">Alt Mod:</span>
+          <div class="env-pills" id="timed-submode-pills" role="radiogroup" aria-label="Süreli Mod Alt Modu">
+            <button type="button" class="env-pill active" data-submode="freekick">🎯 Frikik</button>
+            <button type="button" class="env-pill" data-submode="penalty">🥅 Penaltı</button>
+            <button type="button" class="env-pill" data-submode="target">🏹 Hedef</button>
+            <button type="button" class="env-pill" data-submode="keeper">🧤 Kaleci</button>
+          </div>
+        </div>
+
+        <div class="env-group hidden" id="versus-submode-group">
+          <span class="env-label">Kapışma:</span>
+          <div class="env-pills" id="versus-submode-pills" role="radiogroup" aria-label="2 Kişilik Alt Modu">
+            <button type="button" class="env-pill active" data-vs-submode="freekick">🎯 Frikik</button>
+            <button type="button" class="env-pill" data-vs-submode="penalty">🥅 Penaltı</button>
+          </div>
+        </div>
+
+        <div class="env-group hidden" id="versus-p2-team-group">
+          <span class="env-label">2. Oyuncu:</span>
+          <div class="env-pills" id="versus-p2-team-pills" role="radiogroup" aria-label="2. Oyuncu Takımı">
+            <button type="button" class="env-pill" data-p2-team="bjk">🦅 BJK</button>
+            <button type="button" class="env-pill" data-p2-team="fb">🐤 FB</button>
+            <button type="button" class="env-pill active" data-p2-team="gs">🦁 GS</button>
+            <button type="button" class="env-pill" data-p2-team="ts">⚓ TS</button>
+          </div>
+        </div>
+
+        <div class="env-group hidden" id="versus-p2-name-group">
+          <label class="env-label" for="versus-p2-name">2. Ad:</label>
+          <input
+            type="text"
+            class="env-p2-name-input"
+            id="versus-p2-name"
+            maxlength="14"
+            placeholder="2. Oyuncu"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="env-group hidden" id="career-env-group">
+          <span class="env-label" id="career-env-mission">🏆 Aşama 1/6</span>
+          <button type="button" class="env-pill" id="btn-arena-career-reset" title="Kariyeri baştan başlat">↺ Yeni Kariyer</button>
+        </div>
+      </div>
+
+      <!-- 2 Kişilik Kapışma (Pass & Play) Canlı Sıra & Skor Şeridi -->
+      <div class="versus-hud hidden" id="versus-hud" aria-live="polite">
+        <div class="vs-player-card active" id="vs-p1-card">
+          <div class="vs-pc-top">
+            <span class="vs-team-tag" id="vs-p1-team">BJK</span>
+            <span class="vs-player-title" id="vs-p1-name">1. OYUNCU</span>
+            <span class="vs-rem-tag" id="vs-p1-rem">Kalan: 5</span>
+          </div>
+          <div class="vs-pc-bottom">
+            <div class="vs-dots" id="vs-p1-dots"></div>
+            <strong class="vs-score-num" id="vs-p1-score">0</strong>
+          </div>
+        </div>
+
+        <div class="vs-turn-center">
+          <span class="vs-turn-pill" id="vs-turn-pill">⚔️ 1. OYUNCU SIRASI</span>
+          <span class="vs-round-sub" id="vs-round-sub">Frikik • 5'er Şut</span>
+        </div>
+
+        <div class="vs-player-card" id="vs-p2-card">
+          <div class="vs-pc-top">
+            <span class="vs-rem-tag" id="vs-p2-rem">Kalan: 5</span>
+            <span class="vs-player-title" id="vs-p2-name">2. OYUNCU</span>
+            <span class="vs-team-tag" id="vs-p2-team">GS</span>
+          </div>
+          <div class="vs-pc-bottom vs-pc-bottom-right">
+            <strong class="vs-score-num" id="vs-p2-score">0</strong>
+            <div class="vs-dots" id="vs-p2-dots"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitch-arena fk-arena weather-night" id="pitch-arena">
+        <div class="arena-bg" id="arena-bg"></div>
+        <div class="pitch-turf" aria-hidden="true"></div>
+        <div class="arena-overlay fk-overlay"></div>
+        <!-- Hava Durumu Atmosfer & Parçacık Katmanı (Kale, Top, Oyuncu ve Butonların Altında) -->
+        <div class="weather-atmosphere" id="weather-atmosphere" aria-hidden="true"></div>
+        <canvas class="weather-fx-canvas" id="weather-fx-canvas" aria-hidden="true"></canvas>
+        <!-- 90+X Son Dakika Gerilim Kenar Işıması (Kale/Top/Oyuncu/Butonları Kapatmaz) -->
+        <div class="clutch-edge-glow" id="clutch-edge-glow" aria-hidden="true"></div>
+
+        <!-- Canlı Tribün Taraftar Şeridi (Stadyum üstünde, saha/kale/oyuncu altında) -->
+        <div class="stadium-crowd-strip" id="stadium-crowd-strip" aria-hidden="true"></div>
+
+        <!-- Arka Tribün Konuşma Balonları Katmanı (Tribün Sıraları Hizasında) -->
+        <div class="crowd-bubbles-layer" id="crowd-bubbles-layer" aria-live="polite"></div>
+
+        <!-- Ceza Sahası & Ceza Yayı Perspektif Çizgileri -->
+        <svg class="pitch-lines-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="150,242 850,242 975,442 25,442" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3"/>
+          <polygon points="315,242 685,242 745,314 255,314" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>
+          <path d="M355,442 Q500,506 645,442" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="3.2"/>
+          <circle cx="500" cy="366" r="5" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+
+        <!-- Mesafe & Frikik Noktası Rozeti -->
+        <div class="fk-distance-badge" id="fk-distance-badge">Mesafe: 20m • Seviye 1</div>
+
+        <!-- Kariyer Modu 3D W-A-S-D Hareket Rehberi -->
+        <div class="career-wasd-hint hidden" id="career-wasd-hint" aria-live="polite">
+          🎮 <strong>W A S D</strong>: Sahada 3D Hareket • <strong>Space / Tıkla</strong>: Şut
+        </div>
+
+        <!-- Kariyer 1v1 Kaleciyle Karşı Karşıya Zamanlama & Mesafe Göstergesi -->
+        <div class="onevone-timing-pill hidden" id="onevone-timing-pill" aria-live="polite">
+          🏃 YAKLAŞ (W) • İdeal Vuruş Bölgesine Gir!
+        </div>
+
+        <!-- 90+X Son Dakika Kritik Atış Rozeti -->
+        <div class="clutch-badge hidden" id="clutch-badge" aria-live="polite">⏱️ 90+4 • SON ŞANS!</div>
+
+        <!-- Süreli Mod Canlı Geri Sayım Sayacı -->
+        <div class="timed-clock-badge hidden" id="timed-clock-badge" aria-live="polite">
+          <span class="tcb-icon">⏱️</span>
+          <span class="tcb-time" id="timed-clock-text">00:45</span>
+        </div>
+
+        <!-- Dinamik Şut Gücü Barı (Basılı Tutarak Doldur — Frikik & Penaltı) -->
+        <div class="shot-power-hud hidden" id="shot-power-hud" aria-live="polite">
+          <div class="shot-power-head">
+            <span class="shot-power-title">ŞUT GÜCÜ</span>
+            <span class="shot-power-zone-tag" id="shot-power-zone-tag">DOLDURULUYOR...</span>
+            <span class="shot-power-pct" id="shot-power-pct">0%</span>
+          </div>
+          <div class="shot-power-track">
+            <div class="sp-zone sp-weak" title="Cılız"></div>
+            <div class="sp-zone sp-sweet" title="Yeşil İsabetli Bölge"></div>
+            <div class="sp-zone sp-over" title="Aşırı Güç / Aut"></div>
+            <div class="shot-power-fill" id="shot-power-fill"></div>
+            <div class="shot-power-marker" id="shot-power-marker"></div>
+          </div>
+          <div class="shot-power-legend">
+            <span>Cılız</span>
+            <span class="legend-sweet">Yeşil: Sert &amp; İsabetli</span>
+            <span class="legend-over">Aşırı: Aut</span>
+          </div>
+        </div>
+
+        <!-- Direk Çarpması Anlık Uyarısı -->
+        <div class="post-callout hidden" id="post-callout" aria-live="assertive">💥 DİREK!</div>
+
+        <!-- Etkileşimli Kale -->
+        <div class="goal-frame fk-goal" id="goal-frame" title="Hedef seçmek için kaleye tıkla veya sürükle">
+          <div class="goal-net"></div>
+          <!-- Hedef Modu Köşe Hedef Halkaları (Yalnızca Hedef Modunda Görünür) -->
+          <div class="goal-targets-layer" id="goal-targets-layer" aria-hidden="true"></div>
+          <div class="aim-crosshair" id="aim-crosshair"></div>
+
+          <!-- Animasyonlu Kaleci -->
+          <div class="goalkeeper fk-keeper" id="goalkeeper">
+            <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+              <path d="M36 56 L10 42" stroke="#10b981" stroke-width="11" stroke-linecap="round"/>
+              <path d="M84 56 L110 42" stroke="#10b981" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="8" cy="40" r="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+              <circle cx="112" cy="40" r="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+              <rect x="38" y="46" width="44" height="46" rx="10" fill="#10b981" stroke="#047857" stroke-width="2"/>
+              <text x="60" y="75" text-anchor="middle" fill="#064e3b" font-family="Oswald, sans-serif" font-size="18" font-weight="700">1</text>
+              <circle cx="60" cy="28" r="14" fill="#f1c27d"/>
+              <path d="M46 25 C46 14, 74 14, 74 25 C70 20, 50 20, 46 25 Z" fill="#1f2937"/>
+              <rect x="40" y="92" width="40" height="20" rx="5" fill="#111827"/>
+              <rect x="44" y="112" width="11" height="28" rx="4" fill="#10b981"/>
+              <rect x="65" y="112" width="11" height="28" rx="4" fill="#10b981"/>
+              <ellipse cx="49" cy="142" rx="9" ry="5" fill="#111827"/>
+              <ellipse cx="71" cy="142" rx="9" ry="5" fill="#111827"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- İnsan Barajı (4 Savunmacı — Şutta Zıplar!) -->
+        <div class="defensive-wall" id="defensive-wall" aria-hidden="true"></div>
+
+        <!-- Canlı Falsolu Yörünge, Top Gölgesi, Şut İzi & Konfeti Canvası -->
+        <canvas class="fk-fx-canvas" id="fk-fx-canvas"></canvas>
+
+        <!-- 3D Perspektifli Futbol Topu -->
+        <div class="fk-ball" id="fk-ball">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ballGrad" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="75%" stop-color="#e5e7eb"/>
+                <stop offset="100%" stop-color="#9ca3af"/>
+              </radialGradient>
+            </defs>
+            <circle cx="30" cy="30" r="28" fill="url(#ballGrad)" stroke="#111827" stroke-width="2"/>
+            <polygon points="30,17 41,25 37,38 23,38 19,25" fill="#111827"/>
+            <polygon points="30,2 37,10 23,10" fill="#111827"/>
+            <polygon points="56,22 48,26 51,36 58,32" fill="#111827"/>
+            <polygon points="4,22 12,26 9,36 2,32" fill="#111827"/>
+            <polygon points="16,53 23,45 14,43" fill="#111827"/>
+            <polygon points="44,53 37,45 46,43" fill="#111827"/>
+          </svg>
+        </div>
+
+        <!-- Kullanıcının Seçtiği Karakter & Forma (Vuruş Yapan Oyuncu) -->
+        <div class="shooter-avatar fk-shooter" id="shooter-avatar"></div>
+
+        <!-- KALECİ MODU PERSPEKTİF KATMANI (Karşıda AI Forvet, Önde Kaleci & Kale) -->
+        <div class="keeper-pov-layer" id="keeper-pov-layer" aria-label="Kaleci Modu Sahnesi">
+          <!-- Kaleci perspektifi ters ceza sahası çizgileri -->
+          <svg class="keeper-pitch-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="242" x2="1000" y2="242" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>
+            <polygon points="180,475 820,475 680,260 320,260" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3"/>
+            <path d="M415,260 Q500,232 585,260" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="2.5"/>
+            <circle cx="500" cy="306" r="5" fill="rgba(255,255,255,0.6)"/>
+          </svg>
+
+          <!-- Karşıdaki Yapay Zeka Forvet Oyuncusu -->
+          <div class="keeper-ai-striker" id="keeper-ai-striker" aria-hidden="true"></div>
+
+          <!-- Zamanlama / Uyarı Rozeti -->
+          <div class="keeper-timing-pill" id="keeper-timing-pill">HAZIRLAN...</div>
+
+          <!-- Kaleci Önü Kale Çerçevesi & 5 Etkileşimli Köşe Bölgesi -->
+          <div class="keeper-pov-goal" id="keeper-pov-goal" title="Atlamak için köşeye fareyle git veya tıkla">
+            <div class="keeper-pov-net"></div>
+            <div class="keeper-zones-grid" id="keeper-zones-grid">
+              <button type="button" class="keeper-zone-btn zone-sol-ust" data-zone="sol-ust" aria-label="Sol Üst Köşeye Atla">
+                <span class="kz-label">↖ Sol Üst</span>
+              </button>
+              <button type="button" class="keeper-zone-btn zone-orta" data-zone="orta" aria-label="Ortayı Koru">
+                <span class="kz-label">🧤 Orta</span>
+              </button>
+              <button type="button" class="keeper-zone-btn zone-sag-ust" data-zone="sag-ust" aria-label="Sağ Üst Köşeye Atla">
+                <span class="kz-label">↗ Sağ Üst</span>
+              </button>
+              <button type="button" class="keeper-zone-btn zone-sol-alt" data-zone="sol-alt" aria-label="Sol Alt Köşeye Atla">
+                <span class="kz-label">↙ Sol Alt</span>
+              </button>
+              <button type="button" class="keeper-zone-btn zone-sag-alt" data-zone="sag-alt" aria-label="Sağ Alt Köşeye Atla">
+                <span class="kz-label">↘ Sağ Alt</span>
+              </button>
+            </div>
+
+            <!-- Kullanıcının Kontrol Ettiği Kaleci & Eldivenler -->
+            <div class="keeper-user-avatar" id="keeper-user-avatar"></div>
+          </div>
+        </div>
+
+        <!-- Anlık Sonuç Afişi -->
+        <div class="shot-banner hidden" id="shot-banner">GOOOOL!</div>
+
+        <!-- Takım Renkli Gol Kutlama Banneri -->
+        <div class="goal-celebration-banner hidden" id="goal-celebration-banner" aria-live="assertive">
+          <div class="gcb-shine" aria-hidden="true"></div>
+          <div class="gcb-club-row">
+            <span class="gcb-club-badge" id="gcb-club-badge">BEŞİKTAŞ JK</span>
+            <span class="gcb-scorer" id="gcb-scorer">#10 KARTAL</span>
+          </div>
+          <div class="gcb-title" id="gcb-title">GOOOOL! ⚽</div>
+          <div class="gcb-sub" id="gcb-sub">TÜPRAŞ STADYUMU AYAKTA!</div>
+        </div>
+
+        <!-- Seri Sonu Özet Kartı & Rekor Kaydı -->
+        <div class="match-summary hidden" id="match-summary">
+          <div class="summary-card-shell">
+            <div class="summary-new-record hidden" id="summary-new-record">🏆 YENİ REKOR!</div>
+            <div class="summary-hero-row">
+              <div class="summary-player-card" id="summary-player-card">
+                <div class="summary-player-portrait" id="summary-player-portrait"></div>
+                <div class="summary-player-meta">
+                  <div class="summary-player-numname" id="summary-player-numname">#10 KARTAL</div>
+                  <div class="summary-player-kit" id="summary-player-kit">Klasik Beyaz</div>
+                  <div class="summary-player-club" id="summary-player-club">Beşiktaş • Tüpraş Stadyumu</div>
+                </div>
+              </div>
+              <div class="summary-headline-col">
+                <div class="summary-badge" id="summary-badge">🏆</div>
+                <h3 id="summary-title">FRİKİK USTASI!</h3>
+                <p id="summary-desc">Tribünler ayağa kalktı!</p>
+                <div class="summary-score" id="summary-score">4 / 5 GOL</div>
+              </div>
+            </div>
+            <div class="summary-stats-row" id="summary-stats-row"></div>
+            <div class="summary-clutch-note hidden" id="summary-clutch-note"></div>
+            <div class="summary-actions">
+              <button type="button" class="stage-btn primary" id="btn-retry-match">🔄 Tekrar Oyna</button>
+              <button type="button" class="stage-btn" id="btn-back-studio">🚪 Soyunma Odası</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Frikik Kontrol Paneli (Yön, Yükseklik, Falso, Güç & Şut) -->
+      <div class="fk-controls" id="fk-controls">
+        <div class="fk-sliders-grid">
+          <div class="fk-control-group">
+            <div class="fk-control-head">
+              <label for="fk-dir">Yön (Sol / Sağ)</label>
+              <span class="fk-val" id="fk-dir-val">Sağ Üst</span>
+            </div>
+            <input type="range" id="fk-dir" min="-115" max="115" value="48" />
+          </div>
+
+          <div class="fk-control-group">
+            <div class="fk-control-head">
+              <label for="fk-height">Yükseklik</label>
+              <span class="fk-val" id="fk-height-val">72%</span>
+            </div>
+            <input type="range" id="fk-height" min="10" max="105" value="72" />
+          </div>
+
+          <div class="fk-control-group">
+            <div class="fk-control-head">
+              <label for="fk-curve">Falso (Kıvrım)</label>
+              <span class="fk-val" id="fk-curve-val">Sol Falso ↶</span>
+            </div>
+            <input type="range" id="fk-curve" min="-100" max="100" value="-55" />
+            <div class="fk-curve-presets" id="fk-curve-presets">
+              <button type="button" class="fk-mini-btn" data-curve="-75">↶ Sol</button>
+              <button type="button" class="fk-mini-btn" data-curve="0">↑ Düz</button>
+              <button type="button" class="fk-mini-btn" data-curve="75">↷ Sağ</button>
+            </div>
+          </div>
+
+          <div class="fk-control-group">
+            <div class="fk-control-head">
+              <label for="fk-power">Şut Gücü</label>
+              <span class="fk-val" id="fk-power-val">76%</span>
+            </div>
+            <input type="range" id="fk-power" min="10" max="100" value="66" />
+          </div>
+        </div>
+
+        <div class="fk-shoot-col">
+          <button type="button" class="fk-shoot-btn" id="btn-fk-shoot">
+            <span>⚡</span>
+            <span>BASILI TUT • ŞUT</span>
+          </button>
+          <span class="fk-shoot-tip">Basılı tutup yeşil alanda bırak • Boşluk</span>
+        </div>
+      </div>
+
+      <!-- Alt Penaltı Kontrol Paneli (Bire Bir Penaltı Mekaniği) -->
+      <div class="pen-controls hidden" id="pen-controls">
+        <div class="pen-hint" id="pen-hint">
+          <strong>11m Penaltı:</strong> Kalede köşeye basılı tutarak gücü doldur, yeşil alanda bırak! Sürükleyerek falso ver!
+        </div>
+        <div class="pen-power-wrap">
+          <span class="pen-power-label">ŞUT GÜCÜ</span>
+          <div class="pen-power-track">
+            <div class="pen-power-sweetspot"></div>
+            <div class="pen-power-indicator" id="pen-power-indicator"></div>
+          </div>
+          <span class="pen-power-tip">Yeşil = Sert &amp; İsabetli • Aşırı = Aut</span>
+        </div>
+      </div>
+
+      <!-- Alt Kaleci Modu Kontrol Paneli -->
+      <div class="keeper-controls hidden" id="keeper-controls">
+        <div class="keeper-hint" id="keeper-hint">
+          <strong>Kaleci Modu:</strong> Ok tuşları (← ↑ → ↓), A/D/Q/E veya fare ile topun gittiği köşeye zamanında atla!
+        </div>
+        <div class="keeper-controls-bar">
+          <div class="keeper-dive-btns" id="keeper-dive-btns" role="group" aria-label="Kaleci Uçuş Köşeleri">
+            <button type="button" class="keeper-dive-btn" data-zone="sol-ust">↖ Sol Üst <kbd>Q</kbd></button>
+            <button type="button" class="keeper-dive-btn" data-zone="sol-alt">↙ Sol Alt <kbd>A / ←</kbd></button>
+            <button type="button" class="keeper-dive-btn" data-zone="orta">🧤 Orta <kbd>W / ↑</kbd></button>
+            <button type="button" class="keeper-dive-btn" data-zone="sag-alt">↘ Sağ Alt <kbd>D / →</kbd></button>
+            <button type="button" class="keeper-dive-btn" data-zone="sag-ust">↗ Sağ Üst <kbd>E</kbd></button>
+          </div>
+          <div class="keeper-score-chip" id="keeper-score-chip">Kurtarılan: <strong>0</strong> / Toplam: <strong>5</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gizli PNG Export Canvas -->
+  <canvas id="export-canvas" width="900" height="1150" class="hidden"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
